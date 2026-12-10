@@ -407,3 +407,12 @@ function showHome() {
 }
 
 window.addEventListener("DOMContentLoaded", initPortal);
+// Toggle Focus Mode on button click
+function toggleFocusMode() {
+  document.body.classList.toggle('focus-mode');
+}
+
+// Helper to ensure Focus Mode turns off when exiting or submitting a test
+function exitFocusMode() {
+  document.body.classList.remove('focus-mode');
+}
