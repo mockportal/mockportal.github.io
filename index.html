@@ -17,12 +17,38 @@
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Focus Mode Styles */
+    body.focus-mode #main-header,
+    body.focus-mode #test-top-bar,
+    body.focus-mode #subtopic-bar,
+    body.focus-mode #test-action-bar,
+    body.focus-mode #question-palette {
+      display: none !important;
+    }
+
+    body.focus-mode #question-area {
+      border-right: none !important;
+    }
+
+    #exit-focus-btn {
+      display: none;
+    }
+
+    body.focus-mode #exit-focus-btn {
+      display: inline-flex;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 h-full flex flex-col overflow-x-hidden">
 
+  <!-- Floating Exit Focus Mode Button (Visible only in Focus Mode) -->
+  <button id="exit-focus-btn" type="button" onclick="toggleFocusMode()" class="fixed bottom-4 right-4 z-50 items-center gap-1.5 bg-slate-900/85 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-lg backdrop-blur-xs">
+    <i class="fa-solid fa-compress"></i> Exit Focus
+  </button>
+
   <!-- Top Navbar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header id="main-header" class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center space-x-2.5 cursor-pointer min-w-0" onclick="showHome()">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
@@ -71,7 +97,7 @@
   <!-- VIEW 2: CBT MOCK TEST INTERFACE -->
   <section id="view-test" class="hidden flex-1 flex flex-col h-full overflow-hidden">
     <!-- Test Top Bar -->
-    <div class="bg-sky-900 text-white px-3 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-2 shrink-0">
+    <div id="test-top-bar" class="bg-sky-900 text-white px-3 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-2 shrink-0">
       <div class="flex items-center space-x-2 min-w-0">
         <button type="button" onclick="showHome()" class="bg-sky-800 hover:bg-sky-700 text-sky-100 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-700 shrink-0">
           ← Exit
@@ -79,6 +105,9 @@
         <h2 id="test-title" class="font-bold text-xs sm:text-sm text-white truncate">Chapter Name</h2>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="toggleFocusMode()" title="Toggle Focus Mode" class="bg-sky-800 hover:bg-sky-700 text-sky-100 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-sky-700 shrink-0">
+          <i class="fa-solid fa-expand mr-1"></i>Focus
+        </button>
         <div class="bg-sky-950/70 border border-sky-700 px-2.5 py-1 rounded-lg text-xs font-semibold">
           <i class="fa-regular fa-clock text-amber-300 mr-1"></i>
           <span id="timer-display" class="font-mono font-bold text-amber-300">00:00</span>
@@ -95,7 +124,7 @@
     <!-- Main Split Panel -->
     <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
       <!-- Question Area -->
-      <div class="flex-1 flex flex-col bg-slate-100/70 md:border-r border-slate-200 overflow-hidden">
+      <div id="question-area" class="flex-1 flex flex-col bg-slate-100/70 md:border-r border-slate-200 overflow-hidden">
         <div class="bg-white border-b border-slate-200 px-3 sm:px-6 py-2 flex justify-between items-center text-xs shrink-0">
           <div class="flex items-center space-x-2">
             <span class="bg-sky-600 text-white font-extrabold px-2.5 py-1 rounded-lg">
@@ -114,7 +143,7 @@
         </div>
 
         <!-- Bottom Action Buttons -->
-        <div class="bg-white border-t border-slate-200 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <div id="test-action-bar" class="bg-white border-t border-slate-200 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <button type="button" onclick="prevQuestion()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold">
               ← Prev
@@ -130,7 +159,7 @@
       </div>
 
       <!-- Question Palette -->
-      <aside class="w-full md:w-80 bg-white flex flex-col shrink-0 border-t md:border-t-0 md:border-l border-slate-200 max-h-52 md:max-h-none">
+      <aside id="question-palette" class="w-full md:w-80 bg-white flex flex-col shrink-0 border-t md:border-t-0 md:border-l border-slate-200 max-h-52 md:max-h-none">
         <div class="px-3.5 py-2 bg-slate-800 text-white text-xs font-bold flex justify-between">
           <span>Question Palette</span>
           <span id="palette-stats" class="text-slate-300"></span>
@@ -169,7 +198,6 @@
           Practice Another Topic →
         </button>
       </div>
-
       <div id="solutions-list" class="space-y-4"></div>
     </div>
   </section>
